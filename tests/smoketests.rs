@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::{env, panic};
 
+use rustls::crypto::aws_lc_rs::default_provider;
 // #[serial] is used on all these tests to run them sequentially. If they're run in parallel,
 // the global env var configuration in the env var test interferes with the others.
 use serial_test::serial;
@@ -40,7 +41,9 @@ fn check_site_with_roots(
     let mut roots = rustls::RootCertStore::empty();
     roots.add_parsable_certificates(root_certs);
 
-    let config = rustls::ClientConfig::builder()
+    let config = rustls::ClientConfig::builder_with_provider(Arc::new(default_provider()))
+        .with_safe_default_protocol_versions()
+        .unwrap()
         .with_root_certificates(roots)
         .with_no_client_auth();
 
