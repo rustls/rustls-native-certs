@@ -15,12 +15,12 @@ include = ["Cargo.toml", "LICENSE", "LICENSE-APACHE", "LICENSE-MIT", "LICENSE-IS
 pki-types = { package = "rustls-pki-types", version = "1.10", features = ["std"] }
 
 [dev-dependencies]
-ring = "0.17"
+aws-lc-rs = "1"
 rustls = "0.23"
 rustls-webpki = "0.103"
 serial_test = "4"
 tempfile = "3.5"
-untrusted = "0.9"
+untrusted = "0.7"
 webpki-roots = "1"
 x509-parser = "0.18"
 

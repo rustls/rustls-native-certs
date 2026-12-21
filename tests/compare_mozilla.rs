@@ -8,8 +8,8 @@ mod common;
 
 use std::collections::HashMap;
 
+use aws_lc_rs::io::der;
 use pki_types::Der;
-use ring::io::der;
 use serial_test::serial;
 use webpki::anchor_from_trusted_cert;
 
